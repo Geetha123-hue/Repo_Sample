@@ -42,4 +42,16 @@ export async function uploadCodeFile(file) {
   return parseResponse(response);
 }
 
+export async function getAnalysisHistory() {
+  const response = await fetch(`${API_BASE_URL}/api/analysis`);
+  return parseResponse(response);
+}
+
+export async function deleteAnalysis(analysisId) {
+  const response = await fetch(`${API_BASE_URL}/api/analysis/${encodeURIComponent(analysisId)}`, {
+    method: "DELETE"
+  });
+  return parseResponse(response);
+}
+
 export { API_BASE_URL };
